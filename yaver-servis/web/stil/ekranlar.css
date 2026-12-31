@@ -1,0 +1,92 @@
+/* Yalnızca tek bir ekrana ait düzen. */
+
+/* ---- karşılama: ana ekrana ekle ---- */
+
+.karsilama { max-width: 440px; margin: 0 auto; text-align: center; }
+.karsilama-gorsel { margin: var(--bosluk-2) auto var(--bosluk-5); }
+.karsilama h1 { font: var(--yazi-baslik-1); text-wrap: balance; }
+.karsilama-metin { font: var(--yazi-govde); overflow-wrap: anywhere; color: var(--renk-etiket-2); margin-top: var(--bosluk-2); text-wrap: balance; }
+
+/* İkonun zemini beyazdır, kenarsız bırakılırsa beyaz satırda kaybolur. Çizgi `outline`dır, iç
+   gölge resmin altında kalır; .5px cihaz pikseline oturmaz, bir yanda kaybolur. Köşe iOS'un oranıdır. */
+.uygulama-ikonu, .adim-simge img { border-radius: 22.4%; outline: 1px solid var(--renk-ayirici); outline-offset: -1px; }
+.uygulama-ikonu { width: 88px; height: 88px; box-shadow: 0 14px 28px -10px var(--cam-kart-golge); }
+
+.adimlar { margin-top: var(--bosluk-6); text-align: start; }
+.adim-no {
+  width: 28px; height: 28px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: var(--renk-vurgu-soluk); color: var(--renk-vurgu-yazi); font: var(--yazi-ara-vurgulu); font-variant-numeric: tabular-nums;
+}
+.adim-simge { width: 28px; display: grid; place-items: center; flex: none; }
+.adim-simge img { width: 28px; height: 28px; }
+
+.karsilama-alt { margin-top: var(--bosluk-5); }
+
+/* ---- Mac'lerim ---- */
+
+/* İki Mac yan yana sığar; yazı büyütülünce sütun tek kalır (ölçü rem'dir). Sayı tekse ilk
+   kart tam genişliktedir: tek Mac büyük karttır, üç Mac'te son kullanılan öne çıkar.
+   Satır aralığı kartın kendi boşluğudur: ızgaranınki kartın dört satırının arasına da girerdi. */
+.kart-listesi { container: kartlar / inline-size; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.4rem), 1fr)); gap: 0 12px; margin-bottom: -12px; }
+.kart-listesi > .kart { margin-bottom: 12px; }
+.kart-listesi > .kart:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+/* Geniş kart: bütün satırı kaplayan, ya da sütun tek kaldığında (iki sütunun sığmadığı en) hepsi.
+   Yazı çok büyükse o da dar düzendedir. */
+@container kartlar (width >= 15rem) {
+  .kart:first-child:nth-last-child(odd) { --kart-sahne-ust: 0px; --kart-sahne-yan: var(--bosluk-6); --kart-ad: var(--yazi-baslik-2); --kart-sutun: repeat(2, minmax(0, 1fr)); --kart-dugme: 48px; --kart-aralik: 10px; }
+}
+@container kartlar (width >= 15rem) and (width < calc(18.8rem + 12px)) {
+  .kart { --kart-sahne-ust: 0px; --kart-sahne-yan: var(--bosluk-6); --kart-ad: var(--yazi-baslik-2); --kart-sutun: repeat(2, minmax(0, 1fr)); --kart-dugme: 48px; --kart-aralik: 10px; }
+}
+/* Altıdan sonraki kart bulanıklaştırmaz: çok Mac'li ekranda kaydırma ağırlaşmasın. */
+.kart-listesi > .kart:nth-child(n+7) { background: var(--yuzey-buzlu); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+.bos-kart { padding: var(--bosluk-5) var(--bosluk-5) var(--bosluk-8); border-radius: var(--kose-kart); text-align: center; }
+.bos-sahne { position: relative; width: min(100%, 250px); margin: 0 auto var(--bosluk-3); }
+/* Telefon, Mac'in önünde ve sağında durur. */
+.bos-sahne .cizim + .cizim { position: absolute; right: -24%; bottom: -4%; width: 74%; }
+.bos-kart h2 { font: var(--yazi-baslik-2); }
+.bos-kart p { font: var(--yazi-ara); color: var(--renk-etiket-2); max-width: 280px; margin: 6px auto 0; }
+
+.ust-uyari { margin-bottom: 12px; }
+.ust-uyari-dikkat .satir-ikon { color: var(--renk-turuncu-yazi); }
+/* Uyarının altındaki tek iş; metin hizasından başlar. */
+.satir-eylem { padding-left: calc(var(--satir-ikon) + 28px); color: var(--renk-vurgu-yazi); font: var(--yazi-govde); text-decoration: none; }
+a.satir:active { background: var(--renk-dolgu-2); }
+/* Kullanılamayan Mac'ler sakindir: çizim yok, bölüm başına tek yüzey. Başlık yüzeyin içindedir.
+   Yüzey camdır: bulanıklık olmadan tepelerin kenarı yazının arkasından geçer. */
+.bolum { margin-top: var(--bosluk-3); border-radius: var(--kose-kart); overflow: hidden; }
+.bolum .grup { background: none; box-shadow: none; border-radius: 0; }
+.bolum .bolum-basligi { font: var(--yazi-ara-vurgulu); padding: 14px var(--bosluk-4) 2px; }
+/* Bölüm başlığının karşısındaki "Tümü"; dokunma alanı 44'tür, görünen yazı satırı büyütmez. */
+.bolum-ust { display: flex; align-items: center; justify-content: space-between; gap: var(--bosluk-3); }
+.bolum-tumu { position: relative; flex: none; display: flex; align-items: center; gap: var(--bosluk-1); padding: 14px var(--bosluk-4) 2px; font: var(--yazi-ara-vurgulu); color: var(--renk-vurgu-yazi); }
+.bolum-tumu::before { content: ""; position: absolute; inset: 0 0 -8px; }
+.bolum-tumu .satir-ok { color: inherit; }
+.bolum-tumu:active { opacity: .6; }
+.bolum:is(.ajanlar, .acik-terminaller) { padding-bottom: 6px; }
+.bolum-notu { font: var(--yazi-ara); color: var(--renk-etiket-2); padding: var(--bosluk-1) var(--bosluk-4) var(--bosluk-3); }
+/* Kısa süren denetim göze çarpmasın: yazının yeri durur, 300 ms geçerse görünür. */
+.rozet-bekliyor { animation: belir var(--sure-orta) ease var(--sure-orta) both; }
+
+/* Gösterge başlığın üstünde durur ve onunla birlikte kayar: içerik aşağı esneyince görünür,
+   yenilenirken içerik biraz aşağıda bekler. */
+.cekilen { position: relative; transition: transform var(--sure-orta) var(--egri); }
+.cek-gostergesi { position: absolute; top: -34px; left: calc(50% - 10px); opacity: var(--cekis, 0); transition: opacity var(--sure-hizli); }
+.yenileniyor .cekilen { transform: translateY(44px); }
+.yenileniyor .cek-gostergesi { opacity: 1; }
+
+/* ---- Mac ayrıntısı ---- */
+
+.mac-basligi { display: grid; justify-items: center; padding: var(--bosluk-4) var(--bosluk-5) var(--bosluk-5); border-radius: var(--kose-kart); text-align: center; }
+.mac-basligi.cam-kart { background: linear-gradient(var(--cam-kart-ust), var(--cam-kart-dolgu) 44%); }
+.mac-gorseli { width: min(100%, 236px); background: radial-gradient(closest-side, var(--cam-kart-sahne), transparent); }
+.mac-sonuk .mac-gorseli .cizim { opacity: .55; filter: saturate(.15); }
+.mac-adi { font: var(--yazi-baslik-2); margin-top: var(--bosluk-2); overflow-wrap: anywhere; }
+.mac-basligi .rozet-yeri { margin-top: 2px; }
+.mac-kutulari { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: var(--bosluk-3); margin-top: var(--bosluk-3); }
+.mac-kutusu { min-height: 96px; padding: var(--bosluk-4); border-radius: var(--kose-kart); display: flex; flex-direction: column; justify-content: space-between; gap: var(--bosluk-3); font: var(--yazi-vurgulu); text-align: start; }
+.mac-kutusu .ikon { width: 28px; height: 28px; color: var(--renk-vurgu-yazi); }
+.mac-kutusu:active { opacity: .75; }
+/* Açılamayan kutu yine dokunulur ve nedenini söyler. */
+.mac-kutusu-kapali, .mac-kutusu-kapali .ikon { color: var(--renk-etiket-2); }

@@ -1,0 +1,37 @@
+/* Dosyalar ekranı: ortak klasörün listesi ve giden dosyaların satırları. */
+
+/* Ad ortadan kırpılır: baş taraf daralıp üç nokta alır, son harfler ve uzantı yerinde kalır. */
+.dosya-ad { display: flex; min-width: 0; }
+.dosya-ad-bas { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+.dosya-ad-son { flex: none; white-space: pre; }
+
+.dosya-listesi .satir-alt { font-variant-numeric: tabular-nums; }
+/* İndirme işareti küçük bir soluk dairededir: satırın dokunulunca ne yapacağını söyler. */
+.satir-son { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--renk-vurgu-soluk); color: var(--renk-vurgu-yazi); }
+.satir-son .ikon { width: 18px; height: 18px; stroke-width: 2.2; }
+.satir-son .gosterge { color: inherit; }
+.satir-hata { color: var(--renk-kirmizi-yazi); }
+
+/* ---- giden dosya ---- */
+
+.yukleme { align-items: start; padding-top: 10px; padding-bottom: 10px; }
+.yukleme .satir-ikon { margin-top: 2px; }
+.ilerleme { height: 6px; margin: 7px 0 5px; border-radius: 3px; background: var(--renk-dolgu-2); overflow: hidden; }
+.ilerleme-dolgu {
+  height: 100%; border-radius: inherit; background: var(--renk-vurgu);
+  transform-origin: left; transform: scaleX(var(--ilerleme, 0)); transition: transform var(--sure-hizli) linear;
+}
+.yukleme[data-hal="bitti"] .satir-ikon { color: var(--renk-yesil-yazi); background: color-mix(in srgb, var(--renk-yesil) 18%, transparent); }
+.yukleme[data-hal="bitti"] .ilerleme-dolgu { background: var(--renk-yesil); }
+.yukleme[data-hal="kesildi"] .satir-ikon { color: var(--renk-etiket-2); background: var(--renk-dolgu-3); }
+.yukleme .dugme-kucuk { margin: var(--bosluk-2) 0 2px; }
+/* Görünen daire küçüktür, dokunma alanı 44'tür. */
+.yukleme-birak {
+  position: relative; flex: none; width: 30px; height: 30px; margin-top: 5px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--renk-dolgu-3); color: var(--renk-etiket-2);
+}
+.yukleme-birak::before { content: ""; position: absolute; inset: -7px; }
+.yukleme-birak .ikon { width: 14px; height: 14px; stroke-width: 2.6; }
+.yukleme-birak:active { opacity: .6; }
+
+@media (prefers-reduced-motion: reduce) { .ilerleme-dolgu { transition: none; } }

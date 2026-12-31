@@ -1,0 +1,21 @@
+# Derleme çıktıları
+/cikti/
+/YaverMac/.build/
+/YaverMac/.swiftpm/
+/yaver-servis/yaver-servis
+*.xcodeproj
+DerivedData/
+
+# Denemeler: atılacak kod, repoya girmez
+/deneme/
+
+# Kişisel veriler: cihaz adı, IP, anahtar, kayıt
+*.yerel
+*.yerel.*
+/cihazlar.json
+*.log
+*.pem
+*.key
+.env
+
+.DS_Store

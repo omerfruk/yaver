@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<!-- Tek ikon dosyası. Her çizim özgündür ve 24×24 ızgarada, 20×20 alana çizilir;
+     çizgi kalınlığı ve rengi stilden gelir. Yeni ikon buraya bir <symbol> olarak eklenir.
+     Sondaki `cihaz-…` çizimleri ikon değildir: 240×160, kendi renkleri ve geçişleriyle gelir. -->
+
+<!-- gezinme ve denetim -->
+<symbol id="geri" viewBox="0 0 24 24"><path d="m14.75 5-7 7 7 7"/></symbol>
+<symbol id="ileri" viewBox="0 0 24 24"><path d="m9 4.5 7.5 7.5L9 19.5"/></symbol>
+<symbol id="asagi" viewBox="0 0 24 24"><path d="m4.5 8.5 7.5 7.5 7.5-7.5"/></symbol>
+<symbol id="kapat" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="onay" viewBox="0 0 24 24"><path d="m5 12.75 4.75 4.75L19 7.25"/></symbol>
+<symbol id="arti" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="fazla" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="18.5" cy="12" r="1.75"/></g></symbol>
+<symbol id="sayfa-menusu" viewBox="0 0 24 24"><path d="M3.5 7h17M3.5 12h17M3.5 17h10.5"/></symbol>
+<symbol id="yenile" viewBox="0 0 24 24"><path d="M19.39 13.8A7.5 7.5 0 1 1 17.83 7.78M18 3.6v4.3h-4.3"/></symbol>
+<symbol id="kopyala" viewBox="0 0 24 24"><rect x="8.75" y="8.75" width="11.5" height="11.5" rx="2.75"/><path d="M15.25 5.75v-.25a2 2 0 0 0-2-2H5.75a2.25 2.25 0 0 0-2.25 2.25v7.5a2 2 0 0 0 2 2h.25"/></symbol>
+<symbol id="yapistir" viewBox="0 0 24 24"><path d="M8.75 5H7.5a2.5 2.5 0 0 0-2.5 2.5v11A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 16.5 5h-1.25M12 10v6.75M9 14l3 3 3-3"/><rect x="8.75" y="3" width="6.5" height="4" rx="1.5"/></symbol>
+<symbol id="paylas" viewBox="0 0 24 24"><path d="M8.25 9.25H7.5a2.75 2.75 0 0 0-2.75 2.75v6.25A2.75 2.75 0 0 0 7.5 21h9a2.75 2.75 0 0 0 2.75-2.75V12a2.75 2.75 0 0 0-2.75-2.75h-.75M12 14.5V3M8.5 6.25 12 2.75l3.5 3.5"/></symbol>
+<symbol id="sil" viewBox="0 0 24 24"><path d="M4.25 6.5h15.5M9 6.25V4.75A1.75 1.75 0 0 1 10.75 3h2.5A1.75 1.75 0 0 1 15 4.75v1.5M6 6.75l.75 11.9A2.5 2.5 0 0 0 9.25 21h5.5a2.5 2.5 0 0 0 2.5-2.35L18 6.75M10 10.75v6M14 10.75v6"/></symbol>
+<symbol id="kalem" viewBox="0 0 24 24"><path d="m4.75 19.25.9-4.1L16.1 4.7a2 2 0 0 1 2.85 0l.35.35a2 2 0 0 1 0 2.85L8.85 18.35ZM14.25 6.55l3.2 3.2"/></symbol>
+<symbol id="ana-ekrana-ekle" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8.25v7.5M8.25 12h7.5"/></symbol>
+
+<!-- özellikler -->
+<symbol id="ekran" viewBox="0 0 24 24"><rect x="2.75" y="4" width="18.5" height="12.5" rx="2.75"/><path d="M8.5 20h7M12 16.5V20"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24"><rect x="2.75" y="4" width="18.5" height="16" rx="3.25"/><path d="m7 9 3 3-3 3M12.5 15.25h4.25"/></symbol>
+<symbol id="klasor" viewBox="0 0 24 24"><path d="M2.75 7A2.75 2.75 0 0 1 5.5 4.25h3.2c.73 0 1.43.29 1.95.8l1.2 1.2h6.65A2.75 2.75 0 0 1 21.25 9v8a2.75 2.75 0 0 1-2.75 2.75h-13A2.75 2.75 0 0 1 2.75 17ZM2.75 10.5h18.5"/></symbol>
+<symbol id="pano" viewBox="0 0 24 24"><path d="M9 4.75H7.5A2.75 2.75 0 0 0 4.75 7.5v11a2.75 2.75 0 0 0 2.75 2.75h9a2.75 2.75 0 0 0 2.75-2.75v-11a2.75 2.75 0 0 0-2.75-2.75H15"/><rect x="9" y="2.75" width="6" height="4" rx="1.5"/></symbol>
+
+<!-- dosya ve pano -->
+<symbol id="dosya" viewBox="0 0 24 24"><path d="M13.25 2.5H7.5a2.75 2.75 0 0 0-2.75 2.75v13.5A2.75 2.75 0 0 0 7.5 21.5h9a2.75 2.75 0 0 0 2.75-2.75V8.5Zm0 0v3.25A2.75 2.75 0 0 0 16 8.5h3.25"/></symbol>
+<symbol id="gorsel" viewBox="0 0 24 24"><rect x="2.75" y="4.5" width="18.5" height="15" rx="2.75"/><circle cx="8" cy="9.5" r="1.5"/><path d="m3.25 16.75 4.5-4.2a1.5 1.5 0 0 1 2.05 0l2.45 2.3 2.2-2.05a1.5 1.5 0 0 1 2.05 0l4.25 3.95"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="2.75" y="4.5" width="18.5" height="15" rx="2.75"/><path d="M10.25 9.2v5.6a.4.4 0 0 0 .6.35l4.8-2.8a.4.4 0 0 0 0-.7l-4.8-2.8a.4.4 0 0 0-.6.35Z"/></symbol>
+<symbol id="arsiv" viewBox="0 0 24 24"><path d="M13.25 2.5H7.5a2.75 2.75 0 0 0-2.75 2.75v13.5A2.75 2.75 0 0 0 7.5 21.5h9a2.75 2.75 0 0 0 2.75-2.75V8.5Zm0 0v3.25A2.75 2.75 0 0 0 16 8.5h3.25M8.75 6.25h1.75M10.5 8.75H8.75M8.75 11.25h1.75M8.75 14h2v3.25h-2z"/></symbol>
+<symbol id="indir" viewBox="0 0 24 24"><path d="M12 3.5v11.5M7.75 10.75 12 15l4.25-4.25M4.5 16.25v1.5a2.75 2.75 0 0 0 2.75 2.75h9.5a2.75 2.75 0 0 0 2.75-2.75v-1.5"/></symbol>
+<symbol id="gonder" viewBox="0 0 24 24"><rect x="2.75" y="3" width="9.5" height="18" rx="2.5"/><path d="M6.5 5.75h2M14.75 12h6.5M18 8.75 21.25 12 18 15.25"/></symbol>
+<symbol id="al" viewBox="0 0 24 24"><rect x="11.75" y="3" width="9.5" height="18" rx="2.5"/><path d="M15.5 5.75h2M2.75 12h6.5M6 8.75 9.25 12 6 15.25"/></symbol>
+
+<symbol id="yazi-boyu" viewBox="0 0 24 24"><path d="M2.75 19 8 5l5.25 14M4.6 14.25h6.8M14.75 19l3.25-8.75L21.25 19M15.9 16h4.2"/></symbol>
+<symbol id="yazi-kucult" viewBox="0 0 24 24"><path d="m8.5 16.75 3.5-9.5 3.5 9.5M9.75 13.5h4.5"/></symbol>
+<symbol id="yazi-buyut" viewBox="0 0 24 24"><path d="M5.5 20 12 3.5 18.5 20M7.8 14.5h8.4"/></symbol>
+<symbol id="klavye" viewBox="0 0 24 24"><rect x="2.75" y="5.5" width="18.5" height="13" rx="2.75"/><path d="M6.5 9.5h.01M10.25 9.5h.01M13.75 9.5h.01M17.5 9.5h.01M6.5 12.25h.01M10.25 12.25h.01M13.75 12.25h.01M17.5 12.25h.01M8.5 15.25h7"/></symbol>
+<symbol id="komut-gecis" viewBox="0 0 24 24"><path d="M7.75 15.25H6a2.75 2.75 0 0 1-2.75-2.75V6A2.75 2.75 0 0 1 6 3.25h6.5A2.75 2.75 0 0 1 15.25 6v1.75"/><rect x="8.75" y="8.75" width="12" height="12" rx="2.75"/></symbol>
+<symbol id="klavye-indir" viewBox="0 0 24 24"><rect x="2.75" y="3.75" width="18.5" height="11.5" rx="2.75"/><path d="M6.5 7.5h.01M10.25 7.5h.01M13.75 7.5h.01M17.5 7.5h.01M8.5 11.75h7M9 18.5l3 2.75 3-2.75"/></symbol>
+
+<!-- durum -->
+<symbol id="bilgi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 11.25v5M12 7.75h.01"/></symbol>
+<symbol id="uyari" viewBox="0 0 24 24"><path d="M10.2 4.55 2.95 17.1a2.08 2.08 0 0 0 1.8 3.15h14.5a2.08 2.08 0 0 0 1.8-3.15L13.8 4.55a2.08 2.08 0 0 0-3.6 0ZM12 9.5v4M12 16.75h.01"/></symbol>
+<symbol id="hata" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 7.25v5.5M12 16.25h.01"/></symbol>
+<symbol id="cevrimdisi" viewBox="0 0 24 24"><path d="M2.75 9.5a13.5 13.5 0 0 1 4.5-2.95M11 5.55a13.5 13.5 0 0 1 10.25 3.95M6 13a8.7 8.7 0 0 1 4-2.3M15.5 11.3A8.7 8.7 0 0 1 18 13M9.25 16.25a4.1 4.1 0 0 1 5.25-.25M12 19.25h.01M4 4l16 16"/></symbol>
+<symbol id="guncelle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 16.25v-8M8.75 11.25 12 8l3.25 3.25"/></symbol>
+<symbol id="kes" viewBox="0 0 24 24"><path d="M9 7.25H7.75a4.75 4.75 0 0 0 0 9.5H9M15 7.25h1.25a4.75 4.75 0 0 1 0 9.5H15M12 4v3M12 17v3"/></symbol>
+<symbol id="sigdir" viewBox="0 0 24 24"><path d="M9.25 3.75v3.5a2 2 0 0 1-2 2h-3.5M14.75 3.75v3.5a2 2 0 0 0 2 2h3.5M9.25 20.25v-3.5a2 2 0 0 0-2-2h-3.5M14.75 20.25v-3.5a2 2 0 0 1 2-2h3.5"/></symbol>
+<symbol id="gercek-boy" viewBox="0 0 24 24"><path d="M3.75 8.75v-3a2 2 0 0 1 2-2h3M20.25 8.75v-3a2 2 0 0 0-2-2h-3M3.75 15.25v3a2 2 0 0 0 2 2h3M20.25 15.25v3a2 2 0 0 1-2 2h-3"/></symbol>
+<symbol id="goz" viewBox="0 0 24 24"><path d="M2.5 12c2.2-4 5.5-6.25 9.5-6.25S19.3 8 21.5 12c-2.2 4-5.5 6.25-9.5 6.25S4.7 16 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="goz-kapali" viewBox="0 0 24 24"><path d="M9.6 6.05A9.6 9.6 0 0 1 12 5.75c4 0 7.3 2.25 9.5 6.25a15 15 0 0 1-2.6 3.4M6.6 7.4A14 14 0 0 0 2.5 12c2.2 4 5.5 6.25 9.5 6.25a9.7 9.7 0 0 0 4.4-1.05M9.9 9.85a3 3 0 0 0 4.25 4.25M4 4l16 16"/></symbol>
+<symbol id="parmak" viewBox="0 0 24 24"><path d="M9.25 13.25V5a1.75 1.75 0 0 1 3.5 0v5.5l5 1.05a2.25 2.25 0 0 1 1.75 2.5l-.6 4.2A3.25 3.25 0 0 1 15.7 21h-3.4a4 4 0 0 1-3.1-1.45L5 14.45a1.6 1.6 0 0 1 2.3-2.2l1.95 1.8"/></symbol>
+<symbol id="imlec" viewBox="0 0 24 24"><path d="M5.5 3.75v14.5l3.9-3.35 2.5 5.35 2.6-1.2-2.5-5.3h5.25z"/></symbol>
+<symbol id="sag-tik" viewBox="0 0 24 24"><rect x="5.5" y="3" width="13" height="18" rx="6.5"/><path d="M12 3v7h6.5M5.5 10H12"/><path d="M12.9 3.9a5.6 5.6 0 0 1 4.7 5.2h-4.7z" fill="currentColor" stroke="none"/></symbol>
+<!-- Uzak ekranda gezen imlecin kendisi: içi dolu, ucu sol üst köşededir; rengi stilden gelir. -->
+<symbol id="imlec-oku" viewBox="0 0 20 20"><path d="M1 1v14.2l3.7-3.2 2.4 5.3 2.7-1.2-2.4-5.2h5.1z"/></symbol>
+<symbol id="ajan-soru" viewBox="0 0 24 24">
+<path d="M5.500 4.500h13a2.500 2.500 0 0 1 2.500 2.500v8a2.500 2.500 0 0 1-2.500 2.500H12l-4.500 3.500v-3.500h-2A2.500 2.500 0 0 1 3 15V7a2.500 2.500 0 0 1 2.500-2.500Z"/>
+<path d="M10 9.200a2.050 2.050 0 1 1 2.900 1.900c-.6.300-.9.600-.9 1.200M12 14.600v.010"/>
+</symbol>
+<symbol id="gosterge" viewBox="0 0 24 24"><g stroke-width="2.6"><path d="M12.00 6.40L12.00 2.20" opacity="1.00"/><path d="M8.04 8.04L5.07 5.07" opacity="0.89"/><path d="M6.40 12.00L2.20 12.00" opacity="0.77"/><path d="M8.04 15.96L5.07 18.93" opacity="0.66"/><path d="M12.00 17.60L12.00 21.80" opacity="0.54"/><path d="M15.96 15.96L18.93 18.93" opacity="0.42"/><path d="M17.60 12.00L21.80 12.00" opacity="0.31"/><path d="M15.96 8.04L18.93 5.07" opacity="0.19"/></g></symbol>
+
+
+<!-- cihaz çizimleri: kartta büyük durur. Hacim, üstten gelen ışıkla verilir: gövde yukarıdan
+     aşağı koyulaşır, üst yüz en açık yerdir, zemine yumuşak bir gölge düşer. Ekranlarda
+     uygulamanın kendi manzarası vardır. Renkler çizimin içindedir: cihaz açıkta da koyuda da aynı nesnedir. -->
+<defs>
+<linearGradient id="cz-govde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F5F9"/><stop offset="1" stop-color="#B4BCCA"/></linearGradient>
+<linearGradient id="cz-on" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2D8E2"/><stop offset="1" stop-color="#8F99AB"/></linearGradient>
+<linearGradient id="cz-ust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFCFE"/><stop offset="1" stop-color="#CBD2DD"/></linearGradient>
+<linearGradient id="cz-cerceve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D2637"/><stop offset="1" stop-color="#0A0F1A"/></linearGradient>
+<linearGradient id="cz-duvar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6EAFF"/><stop offset=".55" stop-color="#8FBDF5"/><stop offset="1" stop-color="#5C93E6"/></linearGradient>
+<linearGradient id="cz-yansima" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".30"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<radialGradient id="cz-golge"><stop offset="0" stop-color="#081A46" stop-opacity=".50"/><stop offset=".6" stop-color="#081A46" stop-opacity=".18"/><stop offset="1" stop-color="#081A46" stop-opacity="0"/></radialGradient>
+</defs>
+<symbol id="cihaz-dizustu" viewBox="0 0 240 160">
+<ellipse cx="120" cy="149" rx="118" ry="10" fill="url(#cz-golge)"/>
+<rect x="45" y="5" width="150" height="107" rx="9.500" fill="url(#cz-govde)"/>
+<rect x="47" y="7" width="146" height="103" rx="7.500" fill="url(#cz-cerceve)"/>
+<path d="M52 18a6 6 0 0 1 6-6h124a6 6 0 0 1 6 6v86H52Z" fill="url(#cz-duvar)"/>
+<path d="M52 74c22-15 43-4 64 2s40-23 72-12v40H52Z" fill="#4C86E0"/>
+<path d="M52 89c30-13 54 2 81 0s36-13 55-9v24H52Z" fill="#2B62C8"/>
+<path d="M58 12h64L80 104H52V18a6 6 0 0 1 6-6Z" fill="url(#cz-yansima)"/>
+<path d="M50 112h140l1.500 3h-143Z" fill="#7A8495"/>
+<path d="M44 115h152l29 25H15Z" fill="url(#cz-ust)" stroke="#A9B2C1" stroke-width=".6"/>
+<path d="M57 118h126l13 11H44Z" fill="#273042"/>
+<path d="M53.500 121.600h133M49.200 125.300h141.600" fill="none" stroke="#4B566B" stroke-width=".8"/>
+<path d="M100 131.500h40l3.500 6.500h-47Z" fill="#CDD4DF"/>
+<path d="M15 140h210v2.500c0 3.200-3 5-7.500 5h-195c-4.500 0-7.500-1.800-7.500-5Z" fill="url(#cz-on)"/>
+<path d="M15 139.500h210v1.200H15Z" fill="#FFFFFF" opacity=".9"/>
+<path d="M104 140.700h32c0 2.200-1.600 3.300-4 3.300h-24c-2.400 0-4-1.100-4-3.300Z" fill="#8791A2"/>
+</symbol>
+<symbol id="cihaz-masaustu" viewBox="0 0 240 160">
+<ellipse cx="120" cy="147" rx="82" ry="10" fill="url(#cz-golge)"/>
+<path d="M105 112h30l5 31h-40Z" fill="url(#cz-on)"/>
+<path d="M105 112h30l1.300 8h-32.600Z" fill="#0A1530" opacity=".22"/>
+<rect x="80" y="141" width="80" height="6.500" rx="3.250" fill="url(#cz-govde)"/>
+<rect x="34" y="6" width="172" height="112" rx="11" fill="url(#cz-govde)"/>
+<rect x="37" y="9" width="166" height="89" rx="8.500" fill="url(#cz-cerceve)"/>
+<path d="M41.500 19.500a6 6 0 0 1 6-6h145a6 6 0 0 1 6 6v74H41.500Z" fill="url(#cz-duvar)"/>
+<path d="M41.500 67c28-15 50-4 76 2s48-24 81-13v37.500h-157Z" fill="#4C86E0"/>
+<path d="M41.500 80c36-13 62 2 94 0s42-13 63-9v22.500h-157Z" fill="#2B62C8"/>
+<path d="M47.500 13.500h72L73 93.500H41.500v-74a6 6 0 0 1 6-6Z" fill="url(#cz-yansima)"/>
+<circle cx="120" cy="108" r="2.200" fill="#A8B1C0"/>
+</symbol>
+<symbol id="cihaz-mini" viewBox="0 0 240 160">
+<g transform="translate(0 14)">
+<ellipse cx="120" cy="135" rx="84" ry="10" fill="url(#cz-golge)"/>
+<path d="M54 76h132v40c0 10-7 16-17 16H71c-10 0-17-6-17-16Z" fill="url(#cz-on)"/>
+<path d="M78 40h84c8 0 11 3 13 9l10 22c4 7 0 12-8 12H63c-8 0-12-5-8-12l10-22c2-6 5-9 13-9Z" fill="url(#cz-ust)" stroke="#A9B2C1" stroke-width=".7"/>
+<path d="M55.200 79c1.600 3.600 4.400 5 8.800 5h112c4.400 0 7.200-1.400 8.800-5" fill="none" stroke="#FFFFFF" stroke-width="1.400" stroke-linecap="round"/>
+<rect x="70" y="102" width="4.500" height="13" rx="2.250" fill="#4B5567"/><rect x="84" y="102" width="4.500" height="13" rx="2.250" fill="#4B5567"/>
+<circle cx="158" cy="108.500" r="1.800" fill="#FFFFFF"/><circle cx="169" cy="108.500" r="3" fill="#4B5567"/>
+<path d="M54 116c0 10 7 16 17 16h98c10 0 17-6 17-16v-5c0 10-7 15-17 15H71c-10 0-17-5-17-15Z" fill="#5E6879" opacity=".35"/>
+</g>
+</symbol>
+<symbol id="cihaz-studyo" viewBox="0 0 240 160">
+<ellipse cx="120" cy="140" rx="100" ry="13" fill="url(#cz-golge)"/>
+<path d="M43 62h154v58c0 10-7 16-17 16H60c-10 0-17-6-17-16Z" fill="url(#cz-on)"/>
+<path d="M69 30h102c8 0 12 3 15 9l10 19c4 7 0 12-8 12H52c-8 0-12-5-8-12l10-19c3-6 7-9 15-9Z" fill="url(#cz-ust)" stroke="#A9B2C1" stroke-width=".7"/>
+<path d="M44.200 65c1.600 3.600 4.400 5 8.800 5h134c4.400 0 7.200-1.400 8.800-5" fill="none" stroke="#FFFFFF" stroke-width="1.400" stroke-linecap="round"/>
+<rect x="60" y="106" width="15" height="6" rx="3" fill="#6C7687"/>
+<rect x="81" y="106" width="15" height="6" rx="3" fill="#6C7687"/>
+<rect x="104" y="107.500" width="30" height="3" rx="1.500" fill="#6C7687"/>
+<path d="M43 120c0 10 7 16 17 16h120c10 0 17-6 17-16v-5c0 10-7 15-17 15H60c-10 0-17-5-17-15Z" fill="#5E6879" opacity=".35"/>
+<circle cx="180" cy="109" r="2" fill="#FFFFFF"/>
+</symbol>
+<symbol id="cihaz-telefon" viewBox="0 0 240 160">
+<ellipse cx="120" cy="149" rx="46" ry="7" fill="url(#cz-golge)"/>
+<rect x="85" y="6" width="70" height="142" rx="17" fill="url(#cz-govde)"/>
+<rect x="87.500" y="8.500" width="65" height="137" rx="14.500" fill="url(#cz-cerceve)"/>
+<rect x="90.500" y="11.500" width="59" height="131" rx="11.500" fill="url(#cz-duvar)"/>
+<path d="M90.500 98c14-10 26-2 36 0s14-13 23-8v41a11.500 11.500 0 0 1-11.500 11.500h-36A11.500 11.500 0 0 1 90.500 131Z" fill="#4C86E0"/>
+<path d="M90.500 115c16-8 28 2 40 0s12-6 19-4v20a11.500 11.500 0 0 1-11.500 11.500h-36A11.500 11.500 0 0 1 90.500 131Z" fill="#2B62C8"/>
+<path d="M102 11.500h30L106 142.500h-4A11.500 11.500 0 0 1 90.500 131V23A11.500 11.500 0 0 1 102 11.500Z" fill="url(#cz-yansima)"/>
+<rect x="109" y="17" width="22" height="6.500" rx="3.250" fill="#0A0F1A"/>
+</symbol>
+</svg>

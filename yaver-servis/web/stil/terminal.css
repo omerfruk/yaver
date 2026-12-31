@@ -1,0 +1,134 @@
+/* Terminal kapağı: xterm.js'in kutusu, üst şerit, oturum listesi. */
+
+/* iOS klavye için sayfayı kaydırınca altta sayfanın zemini görünür; açık görünümde beyaz kalırdı. */
+html:has(.terminal-kapagi), html:has(.terminal-kapagi) body { background: var(--renk-kapak); }
+
+/* ---- üst şerit ---- */
+
+/* Metnin üstüne cam binmez: denetimler siyah şeritte ya da yatayda yan boşlukta durur. */
+.terminal-kapagi .kapak-ust { display: grid; grid-template-columns: var(--dokunma) minmax(0, 1fr) var(--dokunma); }
+.terminal-kapagi :is(.kapak-ust .cam, .terminal-asagi) { background: var(--renk-yuzey); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.terminal-kapagi :is(.kapak-ust .cam, .terminal-asagi):active { background: var(--renk-yuzey-ic); }
+.terminal-kapagi :is(.kapak-ust .cam, .terminal-asagi)::after { content: none; }
+.terminal-kapagi .hap { justify-self: center; max-width: 100%; }
+/* Açılır menünün işareti; yalnızca hap menü açarken. */
+.terminal-kapagi[data-hal="bagli"] .hap::after {
+  content: ""; position: static; inset: auto; flex: none; width: 7px; height: 7px; margin: -4px 1px 0 9px; padding: 0; border-radius: 0; background: none;
+  -webkit-mask: none; mask: none; border: solid var(--renk-etiket-2); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+
+/* ---- terminal ---- */
+
+/* xterm.js kendi öğesine `terminal` sınıfını verir; kutunun adı bu yüzden ayrıdır.
+   --tus-satiri: alttaki tuş satırının yüksekliği. */
+.terminal-kapagi[data-gorunum="terminal"] { --tus-satiri: 56px; }
+.terminal-kapagi .kapak-icerik {
+  display: flex; flex-direction: column;
+  bottom: calc(max(var(--alt), var(--klavye)) + var(--tus-satiri, 0px));
+}
+.terminal-kapagi .kapak-ileti { bottom: var(--klavye); }
+/* Satır klavyeye bitişiktir; klavye kapalıyken zemini ekranın alt kenarına kadar iner. */
+.terminal-kapagi .kapak-alt { bottom: var(--klavye); }
+.terminal-kapagi .tus-cubugu { height: calc(var(--tus-satiri, 0px) + max(0px, var(--alt) - var(--klavye))); align-items: start; padding-top: calc((var(--tus-satiri, 0px) - var(--tus)) / 2); padding-bottom: 0; }
+.terminal-kapagi:not([data-gorunum="terminal"]) .tus-cubugu, .terminal-kapagi[data-dar] .tus-cubugu { display: none; }
+/* iOS Safari'nin alt çubuğunu en üstteki öğeye bakarak boyar; saydam tuş satırına bakarsa açık renk seçiyor. */
+.terminal-kapagi > .kenar-seridi-alt { z-index: calc(var(--kat-tuslar) + 1); }
+/* Bağlantı yokken basılan tuş bir yere gitmez. */
+.terminal-kapagi:is([data-hal="koptu"], [data-hal="yeniden"]) .tus-cubugu > * { opacity: .35; pointer-events: none; }
+/* Burada iletinin altında kalan da yazıdır; ortak soluklaşma ikisini ayırmaya yetmez. */
+.terminal-kapagi[data-hal="koptu"] .kapak-icerik { filter: saturate(.3) brightness(.35); }
+.terminal-kutusu {
+  flex: 1; min-height: 0; margin: 0 max(0px, var(--sag)) 0 max(var(--bosluk-2), var(--sol)); overflow: hidden;
+  font: var(--yazi-terminal); color: var(--terminal-metin); background: var(--renk-kapak); caret-color: var(--renk-vurgu);
+}
+/* Yansıtılan terminal kendi boyundadır, kutudan taşar; parmakla gezilir, çubuk çizilmez. */
+.terminal-kutusu[data-yansi] { overflow: scroll; scrollbar-width: none; margin-left: max(var(--bosluk-1), var(--sol)); }
+.terminal-kutusu[data-yansi]::-webkit-scrollbar { display: none; }
+.terminal-kutusu[data-yansi] .xterm { width: max-content; min-width: 100%; }
+/* Kaydırma çubuğu fare içindir; telefonda son sütunun üstünde belirip kaybolurdu. */
+.terminal-kutusu .xterm-scrollable-element > .scrollbar { display: none; }
+
+/* iOS odaklanan alanı görünür yapmak için sayfayı kaydırır. Alan imlecin yerinde dursaydı
+   klavye her açılışta sayfayı yukarı iterdi; ekranın üstünde sabit durursa itmez. */
+@media (pointer: coarse) {
+  .terminal-kutusu .xterm-helper-textarea {
+    position: fixed; top: 0 !important; left: 0 !important; width: 1px !important; height: 1px !important;
+    font-size: 16px; caret-color: transparent;
+  }
+}
+
+.terminal-asagi {
+  position: absolute; z-index: var(--kat-cubuk); right: max(var(--bosluk-3), var(--sag));
+  bottom: calc(max(var(--alt), var(--klavye)) + var(--tus-satiri, 0px) + var(--bosluk-3));
+}
+
+/* Seçim varken üst şeridin yerini alır. */
+.secim-seridi {
+  position: absolute; z-index: var(--kat-cubuk); top: calc(var(--ust) + 5px); left: max(var(--bosluk-3), var(--sol)); right: max(var(--bosluk-3), var(--sag));
+  display: flex; justify-content: space-between;
+}
+.secim-seridi .dugme { padding: 0 var(--bosluk-4); }
+.secim-seridi .dugme:not(.dugme-soluk) { background: var(--renk-yuzey); }
+.terminal-kapagi[data-secim] .kapak-ust { visibility: hidden; }
+
+.terminal-notu {
+  flex: none; display: flex; align-items: center; gap: var(--bosluk-3); margin: 0 max(var(--bosluk-3), var(--sag)) var(--bosluk-2) max(var(--bosluk-3), var(--sol));
+  padding: var(--bosluk-1) var(--bosluk-1) var(--bosluk-1) var(--bosluk-4); border-radius: var(--kose-kutu); background: var(--renk-yuzey);
+  font: var(--yazi-not); color: var(--renk-etiket-2);
+}
+.terminal-notu > span { flex: 1; }
+.terminal-notu code { white-space: nowrap; font: inherit; font-family: var(--yazi-tek); color: var(--renk-etiket); }
+.terminal-notu .dugme-yuvarlak { flex: none; background: none; }
+.terminal-notu .dugme-yuvarlak .ikon { width: 16px; height: 16px; stroke-width: 2.4; }
+
+/* Yatayda satır kıt, sütun boldur: şerit kalkar, denetimler iki yandaki boşluğa iner. Eşik
+   `orientation` ile yazılmaz; dik tutuşta klavye açılınca da genişlik yüksekliği geçer. */
+@media (min-width: 540px) and (max-height: 500px) {
+  .terminal-kapagi[data-gorunum="terminal"] { --yan: calc(var(--dokunma) + var(--bosluk-3)); --tus-satiri: 44px; }
+  .terminal-kapagi[data-gorunum="terminal"] .kapak-icerik { top: calc(var(--ust) + var(--bosluk-1)); }
+  .terminal-kapagi[data-gorunum="terminal"] .kapak-ust {
+    left: calc((max(var(--sol), var(--yan)) - var(--dokunma)) / 2); right: calc((max(var(--sag), var(--yan)) - var(--dokunma)) / 2);
+    grid-template-columns: var(--dokunma) minmax(0, 1fr);
+  }
+  /* Yan boşluğa yalnızca simge sığar; yazısı ekran okuyucuya kalır. */
+  .secim-seridi { left: calc((max(var(--sol), var(--yan)) - var(--dokunma)) / 2); right: calc((max(var(--sag), var(--yan)) - var(--dokunma)) / 2); }
+  .secim-seridi .dugme { width: 44px; padding: 0; }
+  .secim-seridi .dugme span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .terminal-kutusu { margin: 0 max(var(--sag), var(--yan)) 0 max(var(--sol), var(--yan)); }
+  .terminal-notu { margin-left: max(var(--sol), var(--yan, 0px)); margin-right: max(var(--sag), var(--yan, 0px)); }
+  .terminal-kapagi[data-gorunum="terminal"] .hap { justify-self: end; }
+  /* Olağan durumda yalnızca işaret kalır; bir sorun varsa yazısı yine görünür. */
+  .terminal-kapagi[data-gorunum="terminal"][data-hal="bagli"] .hap { width: 44px; padding: 0; justify-content: center; }
+  .terminal-kapagi[data-gorunum="terminal"][data-hal="bagli"] .hap::after { content: none; }
+  .terminal-kapagi[data-gorunum="terminal"][data-hal="bagli"] .hap .rozet > span:last-child { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .terminal-kapagi[data-gorunum="terminal"][data-hal="bagli"] .hap .rozet > :first-child { align-self: center; translate: none; }
+}
+
+.terminal-kapagi[data-gorunum="terminal"][data-dar] { --tus-satiri: 0px; }
+
+/* ---- oturum listesi ---- */
+
+.oturumlar {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+  /* Satırlar üst şeride girerken sert bir çizgiyle kesilmesin. */
+  -webkit-mask: linear-gradient(transparent, #000 12px); mask: linear-gradient(transparent, #000 12px);
+}
+.oturumlar > .icerik { min-height: calc(100% + 1px); padding-top: var(--bosluk-3); padding-bottom: var(--bosluk-6); }
+/* Liste terminal değildir, siyah zemin gerekmez: ortada gece göğünün sönük parlaması durur,
+   kenarlara doğru siyaha karışır; üst şeritle ve alt güvenli alanla arasında dikiş olmaz. */
+.terminal-kapagi:not([data-gorunum="terminal"]) .kapak-icerik { background: radial-gradient(130% 62% at 50% 44%, var(--gok-3), var(--gok-1) 58%, transparent); }
+.oturumlar .satir-ad { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.oturumlar .bos-durum { margin-top: var(--bosluk-6); }
+.satir-vurgulu, .satir-vurgulu .satir-ikon { color: var(--renk-vurgu-yazi); }
+.oturum-hatasi { margin-bottom: var(--bosluk-4); }
+.oturum-hatasi .satir-ikon { color: var(--renk-kirmizi-yazi); }
+
+.oturum-satiri { position: relative; }
+.oturum-satiri > .satir { padding-right: calc(var(--bosluk-4) + 14px + var(--dokunma)); }
+.oturum-satiri > .satir > .satir-ok { position: absolute; right: var(--bosluk-4); }
+.oturum-satiri > .dugme-yuvarlak { position: absolute; right: calc(var(--bosluk-4) + 14px); top: calc(50% - 22px); background: none; color: var(--renk-etiket-2); }
+li + li > .oturum-satiri > .satir::before {
+  content: ""; position: absolute; top: 0; left: calc(var(--satir-ikon) + 28px); right: 16px; height: .5px; background: var(--renk-ayirici);
+}
+
+.oturumlar-bekliyor { display: grid; place-items: center; padding-top: 96px; animation: belir var(--sure-orta) ease var(--sure-orta) both; }

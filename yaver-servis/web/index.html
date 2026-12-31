@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EAF3FE">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050A17">
+  <title>Yaver</title>
+  <link rel="stylesheet" href="/stil/belirtecler.css">
+  <link rel="stylesheet" href="/stil/temel.css">
+  <link rel="stylesheet" href="/stil/bilesenler.css">
+  <link rel="stylesheet" href="/stil/ekranlar.css">
+  <link rel="stylesheet" href="/stil/kapak.css">
+  <link rel="manifest" href="/uygulama.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/ikon.svg">
+  <link rel="apple-touch-icon" href="/ikon-180.png">
+  <!-- `modulepreload` yazılmaz: WebKit yenilemede önceden yüklenen modülü bellekten alır, sunucuya
+       sormaz; Mac'te Yaver güncellenince eski ve yeni modüller karışır, sayfa boş kalır. İlk
+       açılıştan sonra dosyaları zaten service worker verir. -->
+  <script type="module" src="/js/uygulama.js"></script>
+</head>
+<body>
+  <div id="uygulama"></div>
+  <noscript>Yaver için JavaScript açık olmalı.</noscript>
+</body>
+</html>

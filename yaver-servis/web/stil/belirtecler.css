@@ -1,0 +1,186 @@
+/* Renk, yazı, ölçü, köşe ve hareket belirteçleri. Öbür stil dosyalarına çıplak
+   renk ya da süre yazılmaz: açık/koyu ve yüksek karşıtlık yalnızca buradan döner. */
+
+:root {
+  color-scheme: light dark;
+
+  /* zemin: her ekranın arkasında manzara vardır (bkz. temel.css, .manzara). `--renk-manzara`
+     ve `--renk-zemin` onun üst kenarının rengidir (ana ekranda ve perdelenmiş öbür ekranlarda);
+     durum çubuğu bu renge boyanır, ilk boyama da bununla gelir. */
+  --renk-zemin:          light-dark(#EAF3FE, #050A17);
+  --renk-zemin-alt:      light-dark(#BDCCEA, #060D1F);
+  --renk-manzara:        light-dark(#B9D8FB, #050A17);
+  --renk-manzara-alt:    light-dark(#2456BA, #060F26);
+  --renk-kapak:          light-dark(#000000, #000000);
+  --gok-1:               light-dark(#9FC8F8, #071329);
+  --gok-2:               light-dark(#7FB1F2, #0B1F47);
+  --gok-3:               light-dark(#5F97EA, #0E2A5E);
+  --gok-isik:            light-dark(rgb(255 255 255 / .70), rgb(64 120 255 / .20));
+  --tepe-1:              light-dark(rgb(228 240 254 / .82), rgb(44 86 170 / .50));
+  --tepe-2:              light-dark(#7AAAF0, #12306A);
+  --tepe-3:              light-dark(#4C86E0, #0D2452);
+  --tepe-4:              light-dark(#2F68CF, #09193B);
+  /* Ana ekran dışındaki ekranlarda manzaranın üstüne iner: yazı orada doğrudan zemine yazılır. */
+  --manzara-perde:       light-dark(rgb(255 255 255 / .70), rgb(5 10 23 / .50));
+
+  /* yüzey: opak olanlar (saydamlık azaltılınca ve yüksek karşıtlıkta cam bunlara döner) */
+  --renk-yuzey:          light-dark(#FFFFFF, #131B2E);
+  --renk-yuzey-ic:       light-dark(#EEF3FB, #1E2840);
+  --renk-yuzey-sayfa:    light-dark(#FFFFFF, #212B44);
+  /* Bulanıklığı olmayan yarı saydam yüzey: liste grubu, bölüm. En koyu zemin noktasında da okunur. */
+  --yuzey-buzlu:         light-dark(rgb(255 255 255 / .74), rgb(22 33 60 / .72));
+  --yuzey-buzlu-kenar:   light-dark(rgb(255 255 255 / .70), rgb(255 255 255 / .10));
+
+  /* yazı: lacivert tonludur, mavi camın üstünde saf siyah sert durur */
+  --renk-etiket:         light-dark(#0A1830, #FFFFFF);
+  --renk-etiket-2:       light-dark(rgb(15 35 71 / .78), rgb(230 237 255 / .80));
+  --renk-etiket-3:       light-dark(rgb(15 35 71 / .46), rgb(230 237 255 / .45));
+  --renk-etiket-4:       light-dark(rgb(15 35 71 / .20), rgb(230 237 255 / .18));
+
+  /* ayırıcı ve dolgu */
+  --renk-ayirici:        light-dark(rgb(15 35 71 / .14), rgb(190 210 255 / .16));
+  --renk-dolgu:          light-dark(rgb(40 70 130 / .20), rgb(150 175 230 / .30));
+  --renk-dolgu-2:        light-dark(rgb(40 70 130 / .16), rgb(150 175 230 / .26));
+  --renk-dolgu-3:        light-dark(rgb(40 70 130 / .11), rgb(150 175 230 / .18));
+
+  /* vurgu: dolgu ile yazı tonu ayrıdır. Dolgunun üstündeki beyaz yazı 4,5:1'i geçer. */
+  --renk-vurgu:          light-dark(#0A6AF0, #1570EF);
+  --renk-vurgu-yazi:     light-dark(#0043A0, #C6E3FF);
+  --renk-vurgu-ustu:     #FFFFFF;
+  --renk-vurgu-soluk:    light-dark(rgb(10 106 240 / .13), rgb(120 170 255 / .16));
+  --renk-vurgu-golge:    light-dark(rgb(10 80 200 / .32), rgb(0 20 80 / .50));
+
+  /* durum: dolgu ve nokta, ardından yazı olarak kullanılan tonlar (her yüzeyde en az 4,5:1) */
+  --renk-yesil:          light-dark(#22B14C, #30D158);
+  --renk-turuncu:        light-dark(#FF8D28, #FF9230);
+  --renk-kirmizi:        light-dark(#FF383C, #FF4245);
+  --renk-yesil-yazi:     light-dark(#006122, #3DDC68);
+  --renk-turuncu-yazi:   light-dark(#8A3600, #FF9F47);
+  --renk-kirmizi-yazi:   light-dark(#A20010, #FF7B7E);
+
+  /* tuş çubuğu: yalnızca koyu kapaklarda durur */
+  --tus-dolgu:           rgb(255 255 255 / .14);
+  --tus-dolgu-basili:    rgb(255 255 255 / .30);
+  --tus-kenar:           rgb(255 255 255 / .22);
+  --tus-bir-kez-yazi:    #9AD1FF;
+
+  /* terminal: her zaman koyudur. Açık tonlar kalın yazıda ve parlak renk isteyen
+     programlarda çıkar; açık siyah, soluk yazı olarak kullanıldığı için okunur bir gridir.
+     Değerler onaltılık yazılır: xterm.js `rgb(r g b / a)` yazımını tanımaz, sessizce atlar. */
+  --terminal-metin:         #F2F2F7;
+  --terminal-secim:         #4DAEFF59;
+  --terminal-siyah:         #3A3A3C;  --terminal-acik-siyah:      #8E8E93;
+  --terminal-kirmizi:       #FF6165;  --terminal-acik-kirmizi:    #FF8F92;
+  --terminal-yesil:         #30D158;  --terminal-acik-yesil:      #72E08D;
+  --terminal-sari:          #FFD600;  --terminal-acik-sari:       #FFE566;
+  --terminal-mavi:          #4DAEFF;  --terminal-acik-mavi:       #8CCBFF;
+  --terminal-macenta:       #DB34F2;  --terminal-acik-macenta:    #EA85F8;
+  --terminal-camgobegi:     #3CD3FE;  --terminal-acik-camgobegi:  #8AE4FF;
+  --terminal-beyaz:         #EBEBF5;  --terminal-acik-beyaz:      #FFFFFF;
+
+  /* cam: yüzen denetim (.cam), üstünde çok yazı olan yüzey (.cam-yogun), zemin üstü kart (.cam-kart) */
+  --cam-dolgu:           light-dark(rgb(255 255 255 / .62), rgb(60 84 140 / .46));
+  --cam-secili:          rgb(255 255 255 / .18);         /* koyu cam çubukta seçili bölme */
+  --cam-dolgu-basili:    light-dark(rgb(255 255 255 / .94), rgb(110 135 195 / .66));
+  --cam-dolgu-yogun:     light-dark(rgb(244 248 255 / .92), rgb(16 24 44 / .92));
+  --cam-kenar:           light-dark(rgb(20 50 120 / .10), rgb(0 0 0 / .45));
+  --cam-parlak:          light-dark(rgb(255 255 255 / .95), rgb(255 255 255 / .34));
+  --cam-parlak-alt:      light-dark(rgb(255 255 255 / .35), rgb(255 255 255 / .10));
+  --cam-golge:           light-dark(rgb(16 44 110 / .16), rgb(0 0 0 / .45));
+  --cam-kart-dolgu:      light-dark(rgb(240 247 255 / .60), rgb(155 184 255 / .13));
+  --cam-kart-isik:       light-dark(rgb(255 255 255 / .46), rgb(255 255 255 / .07));
+  --cam-kart-ust:        light-dark(rgb(240 247 255 / .30), rgb(175 200 255 / .22));   /* cihaz kartının üstü: çizimin arkasından zemin geçer */
+  --cam-kart-parlak:     light-dark(rgb(255 255 255 / .98), rgb(255 255 255 / .34));
+  --cam-kart-parlak-alt: light-dark(rgb(255 255 255 / .58), rgb(255 255 255 / .09));
+  --cam-kart-sahne:      light-dark(rgb(255 255 255 / .60), rgb(120 170 255 / .18));   /* çizimin arkasındaki ışık */
+  --cam-kart-golge:      light-dark(rgb(12 44 124 / .34), rgb(0 4 20 / .50));
+  --cam-kart-ic-isik:    light-dark(rgb(255 255 255 / .55), rgb(140 180 255 / .10));   /* kenardan içe yayılan ışık: camın kalınlığı */
+  /* Kartın içindeki açık hap: cam içinde cam olmaz, bu düz dolgudur. */
+  --cam-hap:             light-dark(rgb(255 255 255 / .80), rgb(255 255 255 / .16));
+  --perde:               light-dark(rgb(8 24 60 / .26), rgb(0 0 0 / .50));
+  --perde-rengi:         light-dark(#08183C, #000000);   /* --perde'nin saydamsız rengi */
+
+  /* Yazı tipi ve boylar: `font:` kısaltması olarak kullanılır. Üst sınırlar sistemin en
+     büyük erişilebilirlik boyundaki değerleridir: orada başlıklar gövdeyle aynı oranda büyümez. */
+  --yazi:                -apple-system, system-ui, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --yazi-tek:            ui-monospace, "SF Mono", Menlo, monospace;
+  --yazi-buyuk-baslik:   700 min(2rem, 60px)/1.206 var(--yazi);
+  --yazi-baslik-1:       700 min(1.647rem, 58px)/1.214 var(--yazi);
+  --yazi-baslik-2:       700 min(1.294rem, 56px)/1.273 var(--yazi);
+  --yazi-baslik-3:       600 min(1.176rem, 55px)/1.25 var(--yazi);
+  --yazi-vurgulu:        600 1rem/1.294 var(--yazi);
+  --yazi-govde:          400 1rem/1.294 var(--yazi);
+  --yazi-ara:            400 .882rem/1.333 var(--yazi);
+  --yazi-ara-vurgulu:    600 .882rem/1.333 var(--yazi);
+  --yazi-not:            400 .765rem/1.385 var(--yazi);
+  --yazi-bolum:          600 min(1rem, 40px)/1.294 var(--yazi);
+  --yazi-cubuk:          600 min(1rem, 22px)/1.294 var(--yazi);
+  --yazi-terminal:       400 13px/1.2 var(--yazi-tek);
+  --yazi-etiket:         500 .647rem/1.182 var(--yazi);
+
+  /* boşluk, köşe, ölçü */
+  --bosluk-1: 4px;  --bosluk-2: 8px;  --bosluk-3: 12px; --bosluk-4: 16px;
+  --bosluk-5: 20px; --bosluk-6: 24px; --bosluk-8: 32px; --bosluk-11: 44px;
+  --kenar: 16px;
+  --kose-kart: 28px;  --kose-sayfa: 38px;  --kose-uyari: 34px;  --kose-menu: 26px;
+  --kose-kutu: 14px;  --kose-tus: 12px;    --kose-simge: 8px;   --kose-kapsul: 999px;
+  --dokunma: 44px;    --satir: 52px;       --satir-iki: 60px;   --cubuk: 54px;
+  --ust: env(safe-area-inset-top, 0px);    --alt: env(safe-area-inset-bottom, 0px);
+  --sol: env(safe-area-inset-left, 0px);   --sag: env(safe-area-inset-right, 0px);
+  --klavye: 0px;
+  --perde-orani: 26%;                  /* --perde'nin koyuluğu; durum çubuğu şeridi bununla karışır */
+
+  /* hareket: yayların örneklenmiş eğrileri */
+  --yay-yumusak: linear(0, .068, .208, .362, .504, .624, .72, .795, .851, .893, .924, .946, .962, .973, .981, .987, .991, .994, .996, .997, 1);
+  --yay-yumusak-sure: 670ms;
+  --yay-canli: linear(0, .047, .154, .287, .422, .548, .658, .749, .822, .878, .92, .951, .972, .987, .996, 1.002, 1.005, 1.006, 1.006, 1.006, 1.005, 1.004, 1.003, 1.003, 1);
+  --yay-canli-sure: 510ms;
+  --egri: cubic-bezier(.32, .72, 0, 1);
+  --sure-hizli: 150ms;
+  --sure-orta: 300ms;
+
+  /* katmanlar: sayfa ve uyarı tarayıcının en üst katmanındadır, burada yeri yok */
+  --kat-icerik: 0;  --kat-cubuk: 10;  --kat-tuslar: 20;  --kat-bildirim: 40;
+}
+
+@media (prefers-color-scheme: dark) { :root { --perde-orani: 50%; } }
+
+/* "Saydamlığı azalt": yarı saydam dolgular opak yüzeye döner; bulanıklığı temel.css kaldırır. */
+html.saydamlik-az:root {
+  --yuzey-buzlu: var(--renk-yuzey);  --cam-kart-isik: transparent;  --cam-kart-sahne: transparent;  --cam-kart-ust: var(--renk-yuzey);  --cam-hap: var(--renk-yuzey-ic);
+  --yuzey-buzlu-kenar: var(--renk-ayirici);
+}
+
+/* Uzak ekran ve terminal kapakları her zaman koyudur: altlarındaki içerik uygulamanın açık/koyu
+   seçimine uymaz. Renkleri koyu görünümün lacivert tonlarıdır. Yüzen camın dolgusu burada
+   daha yoğundur: altından beyaz bir pencere de geçebilir, simge onun üstünde de okunmalıdır. */
+.koyu-alan {
+  color-scheme: dark; background: #000; color: var(--renk-etiket);
+  --cam-dolgu: rgb(18 28 54 / .72);  --cam-dolgu-basili: rgb(60 84 140 / .84);
+  --perde: rgb(0 0 0 / .50);  --perde-rengi: #000000;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --renk-etiket-2:     light-dark(rgb(15 35 71 / .88), rgb(230 237 255 / .86));
+    --renk-etiket-3:     light-dark(rgb(15 35 71 / .74), rgb(230 237 255 / .66));
+    --renk-ayirici:      light-dark(rgb(15 35 71 / .40), rgb(230 237 255 / .40));
+    --renk-vurgu:        light-dark(#0050C8, #5CB8FF);
+    --renk-vurgu-ustu:   light-dark(#FFFFFF, #000000);
+    --renk-vurgu-yazi:   light-dark(#003C8F, #CFE7FF);
+    --cam-dolgu:         light-dark(#FFFFFF, #131B2E);
+    --cam-dolgu-yogun:   light-dark(#FFFFFF, #131B2E);
+    --cam-kart-dolgu:    light-dark(#FFFFFF, #131B2E);
+    --cam-kart-isik:     transparent;
+    --cam-kart-ust:      light-dark(#FFFFFF, #131B2E);
+    --cam-kart-sahne:    transparent;
+    --cam-hap:           light-dark(#E3EBF8, #2A3654);
+    --yuzey-buzlu:       light-dark(#FFFFFF, #131B2E);
+    --cam-kenar:         light-dark(rgb(0 0 0 / .45), rgb(255 255 255 / .45));
+    --yuzey-buzlu-kenar: light-dark(rgb(0 0 0 / .45), rgb(255 255 255 / .45));
+    /* Düz zemin: tepeler gizlenir (temel.css), gök tek renge iner. */
+    --gok-1: var(--renk-manzara);  --gok-2: var(--renk-manzara);  --gok-3: var(--renk-manzara);
+    --renk-manzara-alt:  var(--renk-manzara);  --renk-zemin-alt: var(--renk-zemin);  --gok-isik: transparent;
+  }
+  .koyu-alan { --cam-dolgu: #131B2E; }
+}

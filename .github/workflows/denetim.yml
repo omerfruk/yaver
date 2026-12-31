@@ -1,0 +1,119 @@
+name: Denetim
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# Aynı dala art arda gönderimde eskimiş çalışma macOS koşucusunu meşgul etmesin.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Koşucu "xcode-27": menü çubuğu kodu macOS 26 SDK'sındaki glassEffect'i kullanır,
+# yani en az Xcode 26 gerekir (macos-15'in varsayılanı 16.4 derleyemez). macos-26
+# yerine Xcode 27 seçildi, çünkü geliştirme Swift 6.4 ile yapılıyor; eski bir
+# derleyicinin eşzamanlılık denetimleri yerelde görülmeyen hatalar verebilir.
+# Go işi de macOS'ta koşar: servis PTY ve macOS yollarına bağlı olacak.
+jobs:
+  go:
+    name: Go servisi
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - name: Kaynağı al
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Telefon arayüzü testleri
+        run: make test-web
+      - name: Go'yu kur
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: yaver-servis/go.mod
+          cache-dependency-path: yaver-servis/go.sum
+      - name: tmux'u kur
+        # Koşucuda tmux yok; yokken terminal testlerinin çoğu atlanır.
+        run: brew install tmux
+      - name: Vet, biçim denetimi ve yarış denetimli testler
+        run: make test-go
+
+  swift:
+    name: Menü çubuğu uygulaması
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - name: Kaynağı al
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Uyum testleri uygulamayı gerçek servisle konuşturur; onu `make test-swift` derler.
+      - name: Go'yu kur
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: yaver-servis/go.mod
+          cache-dependency-path: yaver-servis/go.sum
+      - name: Araç sürümlerini yaz
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Derle
+        run: swift build --package-path YaverMac
+      - name: Testleri çalıştır
+        run: make test-swift
+
+  paket:
+    name: Uygulama paketi
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - name: Kaynağı al
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Go'yu kur
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: yaver-servis/go.mod
+          cache-dependency-path: yaver-servis/go.sum
+      - name: Paketi üret
+        run: make uygulama
+      - name: Paketi denetle
+        run: |
+          codesign --verify --strict --deep cikti/Yaver.app
+          cikti/Yaver.app/Contents/MacOS/yaver-servis --surum
+      - name: Geçici bir klasöre kur
+        run: make kur HEDEF="$RUNNER_TEMP" AC=0
+      - name: Paket sürümü testleri
+        run: make test-dagitim
+      - name: Dağıtım paketini üret
+        run: make paket
+      - name: Dağıtım paketini denetle
+        # Betik kendi çıktısını zaten denetler; burada kullanıcının açacağı dosyaya, betikten
+        # bağımsız bakılır.
+        run: |
+          (cd cikti && shasum -a 256 -c Yaver-*.dmg.sha256)
+          birim="$RUNNER_TEMP/yaver-birimi"
+          mkdir "$birim"
+          hdiutil attach -nobrowse -readonly -mountpoint "$birim" cikti/Yaver-*.dmg
+          trap 'hdiutil detach "$birim" -force' EXIT
+          uygulama="$birim/Yaver.app"
+          codesign --verify --strict --deep --verbose=2 "$uygulama"
+          for ikili in Yaver yaver-servis; do
+            for mimari in arm64 x86_64; do
+              lipo "$uygulama/Contents/MacOS/$ikili" -verify_arch "$mimari"
+              vtool -arch "$mimari" -show-build "$uygulama/Contents/MacOS/$ikili" | grep -E 'minos 14\.0$'
+            done
+          done
+          surum="$("$uygulama/Contents/MacOS/yaver-servis" --surum)"
+          test "$surum" = "$(plutil -extract YaverSurum raw "$uygulama/Contents/Info.plist")"
+      - name: DMG'yi yükle
+        # Derleme araçları olmayan bir Mac'te denenebilsin diye; sürüm yayınlamaz.
+        uses: actions/upload-artifact@v7
+        with:
+          path: cikti/Yaver-*.dmg
+          archive: false
+          if-no-files-found: error
+          retention-days: 3

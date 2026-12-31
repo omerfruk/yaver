@@ -1,0 +1,151 @@
+/* Uzak ekran: görüntü katmanı ve Mac'e giriş sayfası. */
+
+/* iOS klavye için sayfayı kaydırınca altta sayfanın zemini görünür; açık görünümde beyaz kalırdı. */
+html:has(.uzak-ekran), html:has(.uzak-ekran) body { background: var(--renk-kapak); }
+
+/* Kenar payları görüntüyü itmez, ölçüdür: denetimlerin örttüğü yeri goruntu.js buradan okur.
+   --uzak-orta: sığan görüntünün ortası yüksekliğin neresinde. Dikte ortada değildir; altta
+   kalan boşluk başparmağındır. */
+.uzak {
+  --uzak-orta: .38;
+  position: absolute; inset: 0; overflow: hidden;
+  padding: calc(var(--ust) + var(--cubuk)) 0 calc(max(var(--alt), var(--bosluk-3)) + 52px + var(--bosluk-2));
+}
+/* Yatay telefon. `orientation` ile yazılmaz: dikte klavye açılınca da genişlik yüksekliği geçer. */
+@media (min-width: 540px) and (max-height: 500px) {
+  .uzak { --uzak-orta: .5; padding: 0 calc(max(var(--bosluk-3), var(--sag)) + var(--cubuk)) 0 calc(max(var(--bosluk-3), var(--sol)) + var(--cubuk)); }
+}
+/* Parmakların katmanı görüntünün dışındaki boşluğu da kaplar. */
+.uzak-katman { position: absolute; inset: 0; touch-action: none; }
+/* Faresi olan aygıtta noVNC'nin kendi fare işleyişi yeterlidir; parmak için olan araçlar çıkmaz. */
+@media (hover: hover) and (pointer: fine) {
+  .uzak-katman, .uzak-imlec-kabi { pointer-events: none; }
+  .uzak-imlec-kabi, .uzak-ekran .arac-cubugu, .uzak-ekran .arac-topu { display: none; }
+}
+/* noVNC dokunmatik aygıtta kendi imlecini sayfanın köküne çizer; bizimki varken iki imleç olurdu. */
+body > canvas { display: none; }
+.uzak-imlec-kabi { position: absolute; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
+.uzak-imlec {
+  position: absolute; top: -1px; left: -1px; width: 20px; height: 20px; overflow: visible; transform-origin: 1px 1px;
+  fill: #000; stroke: var(--renk-etiket); stroke-width: 1.4; stroke-linejoin: round; paint-order: stroke;
+}
+.uzak-yuzey { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.uzak-hedef, .uzak-son-kare { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* noVNC boyları öğenin üstüne yazar ve bir kare geç yazar; yüzeyle birlikte değişmeleri için
+   burada ezilir. Dokunma yalnızca bizimdir: tuvalin kendisi kaymasın. */
+.uzak-hedef > div { overflow: hidden !important; }
+.uzak-hedef canvas { width: 100% !important; height: 100% !important; }
+.uzak-yuzey, .uzak-yuzey * { touch-action: none; }
+
+/* Yatayda hap, 16:10 görüntünün yanındaki boşluğa sığsın: olağan durumda yalnızca işaret. */
+@media (min-width: 540px) and (max-height: 500px) {
+  .uzak-ekran[data-hal="bagli"] .hap { width: 44px; padding: 0; justify-content: center; }
+  .uzak-ekran[data-hal="bagli"] .hap .rozet { gap: 0; }
+  .uzak-ekran[data-hal="bagli"] .hap .rozet > :first-child { align-self: center; translate: none; }
+  .uzak-ekran[data-hal="bagli"] .hap .rozet > span:last-child { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+}
+
+/* ---- araç çubuğu ---- */
+
+.arac-cubugu { display: flex; align-items: center; padding: 4px; border-radius: var(--kose-kapsul); }
+.arac-dugme { position: relative; width: 52px; height: 44px; display: grid; place-items: center; border-radius: var(--kose-kapsul); color: var(--renk-etiket); }
+.arac-dugme:active { background: var(--renk-dolgu-2); }
+.kip-degistirici { position: relative; display: flex; }
+.kip-baloncugu {
+  position: absolute; top: 0; left: 0; width: 52px; height: 44px; border-radius: var(--kose-kapsul);
+  /* Seçili kip uygulamanın tek doygun mavisidir: canlı görüntünün üstünde de ilk bakışta bulunur. */
+  background: var(--renk-vurgu); box-shadow: inset 0 1px 0 var(--cam-parlak-alt);
+  transition: transform var(--yay-canli-sure) var(--yay-canli);
+}
+.kip-degistirici[data-kip="dortgen"] .kip-baloncugu { transform: translateX(52px); }
+/* Yüksek karşıtlıkta vurgu açık mavidir; üstündeki simge onunla birlikte koyulaşır. */
+.kip-degistirici [aria-checked="true"] { color: var(--renk-vurgu-ustu); }
+
+/* Yatayda görüntünün yanındaki boşlukta, hapın altında dikey durur; Dynamic Island'ın karşısında. */
+@media (min-width: 540px) and (max-height: 500px) {
+  .uzak-ekran .kapak-alt {
+    left: auto; right: max(var(--bosluk-3), var(--sag)); top: calc(var(--ust) + var(--cubuk)); bottom: max(var(--alt), var(--bosluk-3)); align-items: center;
+  }
+  .uzak-ekran.ada-sagda .kapak-alt { right: auto; left: max(var(--bosluk-3), var(--sol)); }
+  .uzak-ekran .arac-cubugu, .uzak-ekran .kip-degistirici { flex-direction: column; }
+  .uzak-ekran :is(.arac-dugme, .kip-baloncugu) { width: 44px; }
+  .uzak-ekran .kip-degistirici[data-kip="dortgen"] .kip-baloncugu { transform: translateY(44px); }
+}
+
+/* Küçülünce üç cam yüzey de çizimden çıkar, yerlerine tek düğme gelir. Saydamlık camın atasına
+   değil kendisine verilir; yoksa bulanıklık o sürede kaybolur. */
+.arac-cubugu, .uzak-ekran .kapak-ust > * { transition: opacity var(--sure-orta) ease, visibility 0s; }
+.araclar-kucuk .arac-cubugu, .araclar-kucuk .kapak-ust > *, .uzak-ekran:not(.araclar-kucuk) .arac-topu {
+  opacity: 0; visibility: hidden; transition: opacity var(--sure-orta) ease, visibility 0s var(--sure-orta);
+}
+/* Görüntü yokken yapacak iş de yoktur. */
+.uzak-ekran:is([data-hal="baglaniyor"], [data-hal="koptu"]) .arac-cubugu { opacity: 0; visibility: hidden; }
+/* Dönüşümün geçişi yoktur: sürüklenirken parmağın gerisinde kalmasın. */
+.uzak-ekran > .arac-topu {
+  position: absolute; z-index: var(--kat-tuslar); opacity: .7; touch-action: none; transition: opacity var(--sure-orta) ease, visibility 0s;
+}
+.uzak-ekran > .arac-topu:active { opacity: 1; }
+.arac-topu[data-kose$="ust"] { top: calc(var(--ust) + 5px); }
+.arac-topu[data-kose$="alt"] { bottom: max(var(--alt), var(--bosluk-3)); }
+.arac-topu[data-kose^="sol"] { left: max(var(--bosluk-3), var(--sol)); }
+.arac-topu[data-kose^="sag"] { right: max(var(--bosluk-3), var(--sag)); }
+
+/* ---- klavye ---- */
+
+/* Görünmez ama yerindedir. Ekranın üstünde sabit durur: iOS odaklanan alanı görünür yapmak için
+   sayfayı kaydırır, başka yerde dursaydı her açılışta görüntü zıplardı. */
+.uzak-klavye-alani {
+  position: fixed; top: 0; left: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; resize: none; outline: none; pointer-events: none;
+  font-size: 16px; color: transparent; background: none; caret-color: transparent; -webkit-appearance: none; appearance: none;
+}
+/* Klavye açıkken görüntü üst kenardan tuş satırına kadar olan yere sığar; üst denetimler ve
+   araçlar gizlenir. Bağlantı koparsa hap geri gelir. */
+.uzak-ekran { --tus-satiri: 56px; }
+.uzak-ekran[data-klavye] .uzak {
+  --uzak-orta: 0;
+  padding: calc(var(--ust) + var(--bosluk-1)) var(--sag) calc(max(var(--alt), var(--klavye)) + var(--tus-satiri)) var(--sol);
+  /* Yatayda görüntü taşar; tuşların ve klavyenin altından parlak renkler geçerse yazıları okunmaz. */
+  clip-path: inset(0 0 calc(max(var(--alt), var(--klavye)) + var(--tus-satiri)));
+}
+.uzak-ekran .tus-cubugu, .uzak-ekran[data-klavye] :is(.arac-cubugu, .arac-topu) { display: none; }
+.uzak-ekran[data-klavye][data-hal="bagli"] .kapak-ust > * { opacity: 0; visibility: hidden; }
+.uzak-ekran[data-klavye] .kapak-alt { left: 0; right: 0; top: auto; bottom: var(--klavye); }
+.uzak-ekran[data-klavye] .tus-cubugu {
+  display: flex; align-items: start; height: calc(var(--tus-satiri) + max(0px, var(--alt) - var(--klavye)));
+  padding-top: calc((var(--tus-satiri) - var(--tus)) / 2); padding-bottom: 0;
+}
+/* Safari alt çubuğunu en üstteki öğeye bakarak boyar; saydam tuş satırına bakarsa açık renk seçiyor. */
+.uzak-ekran[data-klavye] > .kenar-seridi-alt { z-index: calc(var(--kat-tuslar) + 1); }
+/* Bağlantı yokken basılan tuş bir yere gitmez. */
+.uzak-ekran:not([data-hal="bagli"]) .tus-cubugu > .tuslar { opacity: .35; pointer-events: none; }
+@media (min-width: 540px) and (max-height: 500px) { .uzak-ekran { --tus-satiri: 44px; } }
+.uzak-ekran[data-dar] { --tus-satiri: 0px; }
+.uzak-ekran[data-dar] .tus-cubugu { display: none; }
+
+.hareketler .dip-not { padding-bottom: var(--bosluk-1); }
+
+/* ---- Mac'e giriş ---- */
+
+.giris-satiri { gap: var(--bosluk-2); padding-top: 0; padding-bottom: 0; }
+/* Altına anahtar satırı da gelebilir; ayırıcı her komşu satırın arasındadır. */
+.giris .grup > .satir + .satir::before {
+  content: ""; position: absolute; top: 0; left: var(--bosluk-4); right: var(--bosluk-4); height: .5px; background: var(--renk-ayirici);
+}
+.giris-satiri label { flex: 0 0 7rem; font: var(--yazi-govde); }
+.giris-satiri input {
+  flex: 1; min-width: 0; height: var(--satir); padding: 0; border: 0; border-radius: 0; background: none; outline: none;
+  font: var(--yazi-govde); font-size: max(16px, 1rem); -webkit-appearance: none; appearance: none; caret-color: var(--renk-vurgu);
+}
+@media (hover: hover) { .giris-satiri:has(input:focus-visible) { box-shadow: inset 0 0 0 3px var(--renk-vurgu); border-radius: var(--kose-kart); } }
+.giris-goz { flex: none; width: 44px; height: 44px; margin-right: -10px; display: grid; place-items: center; color: var(--renk-etiket-2); }
+.giris-goz:active { opacity: .5; }
+.giris-hatasi { display: flex; gap: 6px; padding: 0 var(--bosluk-4); font: var(--yazi-not); color: var(--renk-kirmizi-yazi); }
+.giris-hatasi:not(:empty) { padding-top: var(--bosluk-2); }
+.giris-hatasi .ikon { width: 18px; height: 18px; }
+.giris .dip-not { text-align: center; }
+.giris .dugme .gosterge { color: inherit; }
+/* Çok büyük yazıda etiket alanın üstüne geçer, yazılan dar bir şeride sıkışmaz. */
+@container (width < 17rem) {
+  .giris-satiri { flex-wrap: wrap; padding-top: var(--bosluk-2); }
+  .giris-satiri label { flex-basis: 100%; }
+}

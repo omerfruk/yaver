@@ -1,0 +1,61 @@
+/* Bütün ekranı kaplayan özelliklerin (ekran, terminal) ortak sahnesi. */
+
+.kapak { background: var(--renk-kapak); z-index: 1; }
+.kenar-seridi[data-zemin="kapak"] { background-color: var(--renk-kapak); }
+
+/* İtilmez, büyüyerek açılır. Canlı tuval varken View Transitions görüntüyü dondurur. */
+.kapak-geliyor { animation: kapak-gelir var(--sure-orta) var(--egri) both; }
+.kapak-gidiyor { animation: kapak-gider var(--sure-orta) var(--egri) both; pointer-events: none; }
+@keyframes kapak-gelir { from { transform: scale(.96); opacity: 0; } }
+@keyframes kapak-gider { to { transform: scale(.96); opacity: 0; } }
+
+/* Kapaktan açılan alt ekran (Dosyalar, Pano) kapağın üstünde durur; kapak altında bağlı kalır.
+   Öbür itmeler gibi sağdan gelir, ama View Transitions ile değil: o, alttaki canlı tuvali dondurur. */
+.kapak-ustu { z-index: 2; }
+.kapak-ustu-geliyor { animation: gir-sagdan var(--yay-yumusak-sure) var(--yay-yumusak) both; }
+.kapak-ustu-gidiyor { animation: cik-saga var(--yay-yumusak-sure) var(--yay-yumusak) both; pointer-events: none; }
+
+/* Uzaktaki görüntü ve terminal parmak hareketlerini kendisi yorumlar. */
+.kapak-icerik { position: absolute; inset: 0; overflow: hidden; touch-action: none; overscroll-behavior: none; }
+.kapak-icerik { transition: filter var(--sure-orta) ease; }
+.kapak:is([data-hal="yeniden"], [data-hal="koptu"]) .kapak-icerik { filter: saturate(.3) brightness(.6); }
+
+.kapak-ust {
+  position: absolute; top: calc(var(--ust) + 5px); z-index: var(--kat-cubuk); pointer-events: none;
+  left: max(var(--bosluk-3), var(--sol)); right: max(var(--bosluk-3), var(--sag));
+  display: flex; justify-content: space-between; align-items: center; gap: var(--bosluk-3);
+}
+.kapak-ust > * { pointer-events: auto; }
+.kapak-ust > .dugme-yuvarlak { flex: none; }
+
+/* Terminalde metnin üstüne cam konmaz: üst denetimler kendi şeridinde durur. */
+.kapak-seritli .kapak-icerik { top: calc(var(--ust) + var(--cubuk)); }
+
+.kapak-alt {
+  position: absolute; left: 0; right: 0; bottom: max(var(--alt), var(--bosluk-3), var(--klavye)); z-index: var(--kat-tuslar);
+  display: flex; justify-content: center; pointer-events: none;
+}
+.kapak-alt > * { pointer-events: auto; }
+
+.hap { min-width: 0; max-width: 15rem; height: 44px; padding: 0 var(--bosluk-4); border-radius: var(--kose-kapsul); display: flex; align-items: center; }
+.hap:active { transform: scale(1.03); background: var(--cam-dolgu-basili); }
+.hap:not(:active) { transition: transform var(--sure-orta) var(--egri); }
+.hap-ici { min-width: 0; }
+.hap .rozet { font: var(--yazi-ara-vurgulu); color: var(--renk-etiket); }
+.hap .rozet span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.kapak-ileti {
+  position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+  padding: calc(var(--ust) + var(--cubuk)) max(var(--kenar), var(--sag)) max(var(--alt), var(--kenar)) max(var(--kenar), var(--sol));
+}
+.kapak-ileti-kutu {
+  pointer-events: auto; width: min(320px, 100%); max-height: 100%; overflow-y: auto; margin-bottom: 8%;
+  padding: var(--bosluk-6) var(--bosluk-5) var(--bosluk-5); border-radius: var(--kose-uyari);
+  box-shadow: inset 0 1px 0 var(--cam-parlak), inset 0 0 0 .5px var(--cam-parlak-alt), 0 0 0 .5px var(--cam-kenar), 0 18px 48px var(--cam-golge);
+}
+/* İletideki tek iş dolu vurgudur: kopmuş bir bağlantıda bakılacak yer orasıdır. */
+.kapak-ileti-kutu .dugme { align-self: stretch; min-height: 48px; background: var(--renk-vurgu); color: var(--renk-vurgu-ustu); box-shadow: inset 0 1px 0 var(--cam-parlak-alt), 0 8px 18px -6px var(--renk-vurgu-golge); }
+.kapak-ileti-kutu .bos-durum { padding: 0; }
+
+/* Üst köşelerde kapat düğmesi ve hap durur; şerit onların altındadır. */
+.kapak > .bildirim { top: calc(var(--ust) + var(--cubuk) + var(--bosluk-1)); }

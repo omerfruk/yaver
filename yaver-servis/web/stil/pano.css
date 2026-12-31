@@ -1,0 +1,30 @@
+/* Pano ekranı: alt alta iki kart. */
+
+.pano-kartlar { display: grid; gap: var(--bosluk-3); }
+/* İki kart da zemin üstü camdır (yüzeyi .cam-kart verir). */
+.pano-karti { --satir-ikon: clamp(40px, 2.35rem, 56px); container-type: inline-size; padding: var(--bosluk-4); border-radius: var(--kose-kart); }
+.pano-ust { display: flex; align-items: center; gap: var(--bosluk-3); }
+.pano-ust .satir-ikon { align-self: start; }
+.pano-govde { flex: 1; min-width: 0; }
+.pano-ad { font: var(--yazi-vurgulu); }
+.pano-aciklama { font: var(--yazi-ara); color: var(--renk-etiket-2); margin-top: 2px; }
+.pano-ust .dugme { flex: none; }
+/* Çok büyük yazıda düğme metnin altına iner. */
+@container (width < 17rem) {
+  .pano-ust { flex-wrap: wrap; }
+  .pano-govde { flex: 1 1 calc(100% - var(--satir-ikon) - 12px); }
+}
+
+/* İç kutular kartla eşmerkezlidir: 28 − 16 = 12. 16 px'in altındaki alanda iOS sayfayı yakınlaştırır. */
+.pano-alan, .pano-metin {
+  display: block; width: 100%; margin-top: var(--bosluk-3); padding: 10px var(--bosluk-3); border: 0; border-radius: var(--kose-tus);
+  background: var(--cam-hap); box-shadow: inset 0 0 0 .5px var(--yuzey-buzlu-kenar); color: var(--renk-etiket); font: var(--yazi-govde); font-size: max(1rem, 16px);
+}
+.pano-alan { resize: none; outline: none; -webkit-appearance: none; appearance: none; }
+.pano-alan::placeholder { color: var(--renk-etiket-3); }
+/* En çok altı satır görünür; gerisi kutunun içinde kayar. */
+.pano-metin { max-height: calc(6lh + 20px); overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; -webkit-touch-callout: default; }
+.pano-karti > .dugme { width: 100%; margin-top: var(--bosluk-3); }
+.pano-notu { display: flex; align-items: start; gap: 6px; margin-top: var(--bosluk-2); padding: 0 var(--bosluk-1); font: var(--yazi-not); color: var(--renk-etiket-2); }
+.pano-notu .ikon { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+.pano-hatasi { color: var(--renk-kirmizi-yazi); }
